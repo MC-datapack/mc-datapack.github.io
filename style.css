@@ -14,7 +14,13 @@ ul {
     padding: 0;
 }
 
-.rechteck {
+select {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.rectangle {
     width: 200px;
     height: 100px;
     background-color: white;

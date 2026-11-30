@@ -7,13 +7,19 @@
         <link rel="stylesheet" href="../style.css">
     </head>
     <body>
-        <button id="back">Back</button>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
 
-        <h1>Random Number Generator</h1>
-        <p>Click the button to generate a random number!</p>
-        <button id="generate_button">Generate Random Number</button>
-        <p id="result">Generated number: </p>
+        <button id="back" data-i18n="generic_back">Back</button>
+
+        <h1 data-i18n="random_number_generator">Random Number Generator</h1>
+        <p data-i18n="random_number_generator_generate_description">Click the button to generate a random number!</p>
+        <button id="generate_button" data-i18n="random_number_generator_generate_button">Generate Random Number</button>
+        <p id="result" data-i18n="random_number_generator_result">Generated number: </p>
 
         <script src="random_number_generator_script.js"></script>
+        <script src="../translate.js"></script>
     </body>
 </html>
