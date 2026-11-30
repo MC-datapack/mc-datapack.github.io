@@ -1,0 +1,26 @@
+body {
+    background-color: aqua;
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.rechteck {
+    width: 200px;
+    height: 100px;
+    background-color: white;
+    border: 2px solid #333;
+    text-align: center;
+    line-height: 100px;
+    cursor: pointer;
+    user-select: none;
+}
