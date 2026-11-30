@@ -21,12 +21,10 @@ const translations = {
 
 const languageSelect = document.querySelector("#language");
 
-function translatePage(language) {
-  document.documentElement.lang = language;
-
+function translatePage() {
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
-    const translation = translations[language]?.[key];
+    const translation = translations[document.documentElement.lang]?.[key];
 
     if (translation) {
       element.textContent = translation;
@@ -35,7 +33,38 @@ function translatePage(language) {
 }
 
 languageSelect.addEventListener("change", event => {
-  translatePage(event.target.value);
+  saveLanguage(event.target.value);
+  translatePage();
 });
 
-translatePage("en");
+function saveLanguage(language) {
+    document.documentElement.lang = language;
+
+    try {
+        localStorage.setItem("language", language);
+    }
+    catch (e) {
+        console.error("Failed to save language:", e);
+        alert("Failed to save language. Your browser may not support localStorage or it may be disabled.");
+    }
+}
+
+function loadLanguage() {
+    try {
+        const language = localStorage.getItem("language")
+        if (language) {
+            document.documentElement.lang = language;
+        } else {
+            document.documentElement.lang = "en";
+        }
+    }
+    catch (e) {
+        console.error("Failed to load language:", e);
+        alert("Failed to load language. Your browser may not support localStorage or it may be disabled.");
+    }
+
+    languageSelect.value = document.documentElement.lang;
+}
+
+loadLanguage();
+translatePage();
