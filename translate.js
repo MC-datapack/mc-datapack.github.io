@@ -1,41 +1,47 @@
 const translations = {
   de: {
-    title: "Zufällige Generatoren",
-    description: "Herzlich willkommen auf der Seite der Zufälligen Generatoren! Hier sind verschiedene Einzelprogramme vorhanden.",
+    title: "Zufällige Tools",
+    description: "Herzlich willkommen auf der Seite der Zufälligen Tools! Hier sind verschiedene Einzelprogramme vorhanden.",
     random_number_generator: "Zufallszahlengenerator",
     generic_back: "Zurück",
     random_number_generator_generate_description: "Klicke auf die Schaltfläche, um eine zufällige Zahl zu generieren!",
     random_number_generator_generate_button: "Generieren",
-    random_number_generator_result: "Generierte Zahl: "
+    random_number_generator_result: "Generierte Zahl: ",
+    random_number_generator_type_integer: "Ganze Zahl",
+    random_number_generator_type_float: "Dezimalzahl",
+    random_number_generator_digits: "Anzahl der Nachkommastellen:"
   },
   en: {
-    title: "Random Generators",
-    description: "Welcome to the Random Generators page! Here you can find various tools.",
+    title: "Random Tools",
+    description: "Welcome to the Random Tools page! Here you can find various tools.",
     random_number_generator: "Random Number Generator",
     generic_back: "Back",
     random_number_generator_generate_description: "Click the button to generate a random number!",
     random_number_generator_generate_button: "Generate",
-    random_number_generator_result: "Generated number: "
+    random_number_generator_result: "Generated number: ",
+    random_number_generator_type_integer: "Integer",
+    random_number_generator_type_float: "Float",
+    random_number_generator_digits: "Number of digits:"
   }
 };
 
 const languageSelect = document.querySelector("#language");
 
-function translatePage() {
-  document.querySelectorAll("[data-i18n]").forEach(element => {
-    const key = element.dataset.i18n;
-    const translation = translations[document.documentElement.lang]?.[key];
-
-    if (translation) {
-      element.textContent = translation;
-    }
-  });
-}
-
 languageSelect.addEventListener("change", event => {
-  saveLanguage(event.target.value);
-  translatePage();
+    saveLanguage(event.target.value);
+    translatePage();
 });
+
+function translatePage() {
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        const translation = translations[document.documentElement.lang]?.[key];
+
+        if (translation) {
+            element.textContent = translation;
+        }
+    });
+}
 
 function saveLanguage(language) {
     document.documentElement.lang = language;
