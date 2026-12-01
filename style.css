@@ -20,10 +20,17 @@ ul {
     right: 20px;
 }
 
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 300px);
+    gap: 20px;
+    margin-top: 40px;
+}
+
 .rectangle {
     width: 250px;
     height: 100px;
-    background-image: repeating-linear-gradient(to right, #dd66dd, #66eeee, #dd66dd);
+    background-image: repeating-linear-gradient(to right, var(--color1), var(--color2), var(--color3));
     border: 4px solid #333;
     text-align: center;
     color: #111;

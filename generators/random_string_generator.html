@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Random String Generator</title>
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body>
+        <select class="language_select" id="language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
+
+        <button id="back" data-i18n="generic_back">Back</button>
+        <h1 data-i18n="random_string_generator">Random String Generator</h1>
+        <p data-i18n="random_string_generator_description">Generate random strings with customizable options.</p>
+        <input type="number" id="length" placeholder="8">
+        <p></p>
+        <div>
+            <p data-i18n="random_string_generator_limit_to_ascii">Limit to ASCII characters</p>
+            <input type="checkbox" id="limit_to_ascii" checked>
+        </div>
+        <p></p>
+        <button id="generate_button" data-i18n="random_string_generator_generate_button">Generate</button>
+        <p id="result" data-i18n="random_string_generator_result">Generated string: </p>
+
+        <script src="random_string_generator.js"></script>
+        <script src="../translate.js"></script>
+    </body>
+</html>

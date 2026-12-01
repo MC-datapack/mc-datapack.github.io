@@ -9,8 +9,14 @@ const translations = {
     random_number_generator_result: "Generierte Zahl: ",
     random_number_generator_type_integer: "Ganze Zahl",
     random_number_generator_type_float: "Dezimalzahl",
-    random_number_generator_digits: "Anzahl der Nachkommastellen:"
-  },
+    random_number_generator_digits: "Anzahl der Nachkommastellen:",
+    random_string_generator: "Zufallsstring Generator",
+    random_string_generator_description: "Klicke auf die Schaltfläche, um einen zufälligen String zu generieren!",
+    random_string_generator_generate_button: "Generieren",
+    random_string_generator_result: "Generierter String: ",
+    random_string_generator_special_characters: "Sonderzeichen",
+    random_string_generator_limit_to_ascii: "Auf ASCII begrenzen"
+  }, 
   en: {
     title: "Random Tools",
     description: "Welcome to the Random Tools page! Here you can find various tools.",
@@ -21,7 +27,13 @@ const translations = {
     random_number_generator_result: "Generated number: ",
     random_number_generator_type_integer: "Integer",
     random_number_generator_type_float: "Float",
-    random_number_generator_digits: "Number of digits:"
+    random_number_generator_digits: "Number of digits:",
+    random_string_generator: "Random String Generator",
+    random_string_generator_description: "Click the button to generate a random string!",
+    random_string_generator_generate_button: "Generate",
+    random_string_generator_result: "Generated string: ",
+    random_string_generator_special_characters: "Special Characters",
+    random_string_generator_limit_to_ascii: "Limit to ASCII"
   }
 };
 
