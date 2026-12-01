@@ -1,7 +1,5 @@
 body {
-    background-color: aqua;
-    font-family: Arial, sans-serif;
-    margin: 20px;
+    margin: 40px;
 }
 
 h1 {
@@ -12,6 +10,28 @@ h1 {
 ul {
     list-style-type: none;
     padding: 0;
+}
+
+.fluid {
+    background-image: linear-gradient(45deg, #00bddd, #1eeeff);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 20px solid #444444;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: 0 0 0 0;
 }
 
 .language_select {
@@ -30,7 +50,7 @@ ul {
 .rectangle {
     width: 250px;
     height: 100px;
-    background-image: repeating-linear-gradient(to right, var(--color1), var(--color2), var(--color3));
+    background-image: linear-gradient(45deg, var(--color1), var(--color2));
     border: 4px solid #333;
     text-align: center;
     color: #111;
@@ -38,4 +58,5 @@ ul {
     line-height: 100px;
     cursor: pointer;
     user-select: none;
+    border-radius: 10px;
 }
