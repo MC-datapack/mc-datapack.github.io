@@ -265,13 +265,22 @@ function saveLanguage(language) {
     }
 }
 
+function getDefaultLanguage() {
+    const browser = navigator.language.split("-")[0];
+    console.log(browser);
+    if (browser === "de")
+        return "de";
+    else
+        return "en";
+}
+
 function loadLanguage() {
     try {
         const language = localStorage.getItem("language")
         if (language) {
             document.documentElement.lang = language;
         } else {
-            document.documentElement.lang = "en";
+            saveLanguage(getDefaultLanguage())
         }
     }
     catch (e) {
