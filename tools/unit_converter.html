@@ -1,0 +1,496 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Random String Generator</title>
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body>
+        <canvas class="fluid"></canvas>
+        <div class="border"></div>
+
+        <select class="language_select" id="language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
+
+        <button id="back" data-i18n="generic_back">Back</button>
+
+        <h1 data-i18n="unit_converter">Unit Converter</h1>
+        <p data-i18n="unit_converter_description">Convert between different units of measurement.</p>
+
+        <select id="unit_type" placeholder="1">
+            <option value="time" data-i18n="unit_converter_time">Time</option>
+            <option value="length" data-i18n="unit_converter_length">Length</option>
+            <option value="area" data-i18n="unit_converter_area">Area</option>
+            <option value="volume" data-i18n="unit_converter_volume">Volume</option>
+        </select>
+
+        <div class="unit_group" id="time" hidden>
+            <p data-i18n="unit_converter_time_input">Input:</p>
+            <input type="number" id="time_input" placeholder="1">
+            <select id="time_from">
+                <option value="quectoseconds" data-i18n="unit_converter_time_quectoseconds">Quectoseconds</option>
+                <option value="rontoseconds" data-i18n="unit_converter_time_rontoseconds">Rontoseconds</option>
+                <option value="yoctoseconds" data-i18n="unit_converter_time_yoctoseconds">Yoctoseconds</option>
+                <option value="zeptoseconds" data-i18n="unit_converter_time_zeptoseconds">Zeptoseconds</option>
+                <option value="attoseconds" data-i18n="unit_converter_time_attoseconds">Attoseconds</option>
+                <option value="femtoseconds" data-i18n="unit_converter_time_femtoseconds">Femtoseconds</option>
+                <option value="picoseconds" data-i18n="unit_converter_time_picoseconds">Picoseconds</option>
+                <option value="nanoseconds" data-i18n="unit_converter_time_nanoseconds">Nanoseconds</option>
+                <option value="microseconds" data-i18n="unit_converter_time_microseconds">Microseconds</option>
+                <option value="milliseconds" data-i18n="unit_converter_time_milliseconds">Milliseconds</option>
+                <option value="centiseconds" data-i18n="unit_converter_time_centiseconds">Centiseconds</option>
+                <option value="deciseconds" data-i18n="unit_converter_time_deciseconds">Deciseconds</option>
+                <option value="seconds" data-i18n="unit_converter_time_seconds">Seconds</option>
+                <option value="decaseconds" data-i18n="unit_converter_time_decaseconds">Decaseconds</option>
+                <option value="hectoseconds" data-i18n="unit_converter_time_hectoseconds">Hectoseconds</option>
+                <option value="kiloseconds" data-i18n="unit_converter_time_kiloseconds">Kiloseconds</option>
+                <option value="megaseconds" data-i18n="unit_converter_time_megaseconds">Megaseconds</option>
+                <option value="gigaseconds" data-i18n="unit_converter_time_gigaseconds">Gigaseconds</option>
+                <option value="teraseconds" data-i18n="unit_converter_time_teraseconds">Teraseconds</option>
+                <option value="petaseconds" data-i18n="unit_converter_time_petaseconds">Petaseconds</option>
+                <option value="exaseconds" data-i18n="unit_converter_time_exaseconds">Exaseconds</option>
+                <option value="zettaseconds" data-i18n="unit_converter_time_zettaseconds">Zettaseconds</option>
+                <option value="yottaseconds" data-i18n="unit_converter_time_yottaseconds">Yottaseconds</option>
+                <option value="ronnaseconds" data-i18n="unit_converter_time_ronnaseconds">Ronnaseconds</option>
+                <option value="quettaseconds" data-i18n="unit_converter_time_quettaseconds">Quettaseconds</option>
+                <option value="minutes" data-i18n="unit_converter_time_minutes">Minutes</option>
+                <option value="hours" data-i18n="unit_converter_time_hours">Hours</option>
+                <option value="days" data-i18n="unit_converter_time_days">Days</option>
+                <option value="weeks" data-i18n="unit_converter_time_weeks">Weeks</option>
+                <option value="years" data-i18n="unit_converter_time_years">Years</option>
+            </select>
+            <p data-i18n="unit_converter_time_result">Result:</p>
+            <input type="number" id="time_output" placeholder="1" readonly>
+            <select id="time_to">
+                <option value="quectoseconds" data-i18n="unit_converter_time_quectoseconds">Quectoseconds</option>
+                <option value="rontoseconds" data-i18n="unit_converter_time_rontoseconds">Rontoseconds</option>
+                <option value="yoctoseconds" data-i18n="unit_converter_time_yoctoseconds">Yoctoseconds</option>
+                <option value="zeptoseconds" data-i18n="unit_converter_time_zeptoseconds">Zeptoseconds</option>
+                <option value="attoseconds" data-i18n="unit_converter_time_attoseconds">Attoseconds</option>
+                <option value="femtoseconds" data-i18n="unit_converter_time_femtoseconds">Femtoseconds</option>
+                <option value="picoseconds" data-i18n="unit_converter_time_picoseconds">Picoseconds</option>
+                <option value="nanoseconds" data-i18n="unit_converter_time_nanoseconds">Nanoseconds</option>
+                <option value="microseconds" data-i18n="unit_converter_time_microseconds">Microseconds</option>
+                <option value="milliseconds" data-i18n="unit_converter_time_milliseconds">Milliseconds</option>
+                <option value="centiseconds" data-i18n="unit_converter_time_centiseconds">Centiseconds</option>
+                <option value="deciseconds" data-i18n="unit_converter_time_deciseconds">Deciseconds</option>
+                <option value="seconds" data-i18n="unit_converter_time_seconds">Seconds</option>
+                <option value="decaseconds" data-i18n="unit_converter_time_decaseconds">Decaseconds</option>
+                <option value="hectoseconds" data-i18n="unit_converter_time_hectoseconds">Hectoseconds</option>
+                <option value="kiloseconds" data-i18n="unit_converter_time_kiloseconds">Kiloseconds</option>
+                <option value="megaseconds" data-i18n="unit_converter_time_megaseconds">Megaseconds</option>
+                <option value="gigaseconds" data-i18n="unit_converter_time_gigaseconds">Gigaseconds</option>
+                <option value="teraseconds" data-i18n="unit_converter_time_teraseconds">Teraseconds</option>
+                <option value="petaseconds" data-i18n="unit_converter_time_petaseconds">Petaseconds</option>
+                <option value="exaseconds" data-i18n="unit_converter_time_exaseconds">Exaseconds</option>
+                <option value="zettaseconds" data-i18n="unit_converter_time_zettaseconds">Zettaseconds</option>
+                <option value="yottaseconds" data-i18n="unit_converter_time_yottaseconds">Yottaseconds</option>
+                <option value="ronnaseconds" data-i18n="unit_converter_time_ronnaseconds">Ronnaseconds</option>
+                <option value="quettaseconds" data-i18n="unit_converter_time_quettaseconds">Quettaseconds</option>
+                <option value="minutes" data-i18n="unit_converter_time_minutes">Minutes</option>
+                <option value="hours" data-i18n="unit_converter_time_hours">Hours</option>
+                <option value="days" data-i18n="unit_converter_time_days">Days</option>
+                <option value="weeks" data-i18n="unit_converter_time_weeks">Weeks</option>
+                <option value="years" data-i18n="unit_converter_time_years">Years</option>
+            </select>
+        </div>
+        <div class="unit_group" id="length" hidden>
+            <p data-i18n="unit_converter_length_input">Input:</p>
+            <input type="number" id="length_input" placeholder="1">
+            <select id="length_from">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+            <p data-i18n="unit_converter_length_result">Result:</p>
+            <input type="number" id="length_output" placeholder="1" readonly>
+            <select id="length_to">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+        </div>
+        <div class="unit_group" id="area" hidden>
+            <p data-i18n="unit_converter_area_input">Input:</p>
+            <input type="number" id="area_input" placeholder="1">
+            <select id="area_from">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+            <p data-i18n="unit_converter_area_result">Result:</p>
+            <input type="number" id="area_output" placeholder="1" readonly>
+            <select id="area_to">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+        </div>
+        <div class="unit_group" id="volume" hidden>
+            <p data-i18n="unit_converter_volume_input">Input:</p>
+            <input type="number" id="volume_input" placeholder="1">
+            <select id="volume_from">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+            <p data-i18n="unit_converter_volume_result">Result:</p>
+            <input type="number" id="volume_output" placeholder="1" readonly>
+            <select id="volume_to">
+                <option value="quectometers" data-i18n="unit_converter_length_quectometers">Quectometers</option>
+                <option value="rontometers" data-i18n="unit_converter_length_rontometers">Rontometers</option>
+                <option value="yoctometers" data-i18n="unit_converter_length_yoctometers">Yoctometers</option>
+                <option value="zeptometers" data-i18n="unit_converter_length_zeptometers">Zeptometers</option>
+                <option value="attometers" data-i18n="unit_converter_length_attometers">Attometers</option>
+                <option value="femtometers" data-i18n="unit_converter_length_femtometers">Femtometers</option>
+                <option value="picometers" data-i18n="unit_converter_length_picometers">Picometers</option>
+                <option value="nanometers" data-i18n="unit_converter_length_nanometers">Nanometers</option>
+                <option value="micrometers" data-i18n="unit_converter_length_micrometers">Micrometers</option>
+                <option value="millimeters" data-i18n="unit_converter_length_millimeters">Millimeters</option>
+                <option value="centimeters" data-i18n="unit_converter_length_centimeters">Centimeters</option>
+                <option value="decimeters" data-i18n="unit_converter_length_decimeters">Decimeters</option>
+                <option value="meters" data-i18n="unit_converter_length_meters">Meters</option>
+                <option value="decameters" data-i18n="unit_converter_length_decameters">Decameters</option>
+                <option value="hectometers" data-i18n="unit_converter_length_hectometers">Hectometers</option>
+                <option value="kilometers" data-i18n="unit_converter_length_kilometers">Kilometers</option>
+                <option value="megameters" data-i18n="unit_converter_length_megameters">Megameters</option>
+                <option value="gigameters" data-i18n="unit_converter_length_gigameters">Gigameters</option>
+                <option value="terameters" data-i18n="unit_converter_length_terameters">Terameters</option>
+                <option value="petameters" data-i18n="unit_converter_length_petameters">Petameters</option>
+                <option value="exameters" data-i18n="unit_converter_length_exameters">Exameters</option>
+                <option value="zettameters" data-i18n="unit_converter_length_zettameters">Zettameters</option>
+                <option value="yottameters" data-i18n="unit_converter_length_yottameters">Yottameters</option>
+                <option value="ronnameters" data-i18n="unit_converter_length_ronnameters">Ronnameters</option>
+                <option value="quettameters" data-i18n="unit_converter_length_quettameters">Quettameters</option>
+                <option value="lightquectoseconds" data-i18n="unit_converter_length_lightquectoseconds">Light Quectoseconds</option>
+                <option value="lightrontoseconds" data-i18n="unit_converter_length_lightrontoseconds">Light Rontoseconds</option>
+                <option value="lightyoctoseconds" data-i18n="unit_converter_length_lightyoctoseconds">Light Yoctoseconds</option>
+                <option value="lightzeptoseconds" data-i18n="unit_converter_length_lightzeptoseconds">Light Zeptoseconds</option>
+                <option value="lightattoseconds" data-i18n="unit_converter_length_lightattoseconds">Light Attoseconds</option>
+                <option value="lightfemtoseconds" data-i18n="unit_converter_length_lightfemtoseconds">Light Femtoseconds</option>
+                <option value="lightpicoseconds" data-i18n="unit_converter_length_lightpicoseconds">Light Picoseconds</option>
+                <option value="lightnanoseconds" data-i18n="unit_converter_length_lightnanoseconds">Light Nanoseconds</option>
+                <option value="lightmicroseconds" data-i18n="unit_converter_length_lightmicroseconds">Light Microseconds</option>
+                <option value="lightmilliseconds" data-i18n="unit_converter_length_lightmilliseconds">Light Milliseconds</option>
+                <option value="lightcentiseconds" data-i18n="unit_converter_length_lightcentiseconds">Light Centiseconds</option>
+                <option value="lightdeciseconds" data-i18n="unit_converter_length_lightdeciseconds">Light Deciseconds</option>
+                <option value="lightseconds" data-i18n="unit_converter_length_lightseconds">Light Seconds</option>
+                <option value="lightdecaseconds" data-i18n="unit_converter_length_lightdecaseconds">Light Decaseconds</option>
+                <option value="lighthectoseconds" data-i18n="unit_converter_length_lighthectoseconds">Light Hectoseconds</option>
+                <option value="lightkiloseconds" data-i18n="unit_converter_length_lightkiloseconds">Light Kiloseconds</option>
+                <option value="lightmegaseconds" data-i18n="unit_converter_length_lightmegaseconds">Light Megaseconds</option>
+                <option value="lightgigaseconds" data-i18n="unit_converter_length_lightgigaseconds">Light Gigaseconds</option>
+                <option value="lightteraseconds" data-i18n="unit_converter_length_lightteraseconds">Light Teraseconds</option>
+                <option value="lightpetaseconds" data-i18n="unit_converter_length_lightpetaseconds">Light Petaseconds</option>
+                <option value="lightexaseconds" data-i18n="unit_converter_length_lightexaseconds">Light Exaseconds</option>
+                <option value="lightzettaseconds" data-i18n="unit_converter_length_lightzettaseconds">Light Zettaseconds</option>
+                <option value="lightyottaseconds" data-i18n="unit_converter_length_lightyottaseconds">Light Yottaseconds</option>
+                <option value="lightronnaseconds" data-i18n="unit_converter_length_lightronnaseconds">Light Ronnaseconds</option>
+                <option value="lightquettaseconds" data-i18n="unit_converter_length_lightquettaseconds">Light Quettaseconds</option>
+                <option value="lightminutes" data-i18n="unit_converter_length_lightminutes">Light Minutes</option>
+                <option value="lighthours" data-i18n="unit_converter_length_lighthours">Light Hours</option>
+                <option value="lightdays" data-i18n="unit_converter_length_lightdays">Light Days</option>
+                <option value="lightweeks" data-i18n="unit_converter_length_lightweeks">Light Weeks</option>
+                <option value="lightyears" data-i18n="unit_converter_length_lightyears">Light Years</option>
+                <option value="astronomical_units" data-i18n="unit_converter_length_astronomical_units">Astronomical Units</option>
+                <option value="inches" data-i18n="unit_converter_length_inches">Inches</option>
+                <option value="feet" data-i18n="unit_converter_length_feet">Feet</option>
+                <option value="yards" data-i18n="unit_converter_length_yards">Yards</option>
+                <option value="miles" data-i18n="unit_converter_length_miles">Miles</option>
+            </select>
+        </div>
+
+        <script src="unit_converter.js"></script>
+        <script src="../translate.js"></script>
+        <script src="../background.js"></script>
+        <script src="../fluid.js"></script>
+    </body>
+</html>
