@@ -15,22 +15,22 @@
             <option value="de">Deutsch</option>
         </select>
 
-        <button id="back" data-i18n="generic_back">Back</button>
+        <button class="back" id="back" data-i18n="generic_back">Back</button>
 
         <h1 data-i18n="random_number_generator">Random Number Generator</h1>
         <p data-i18n="random_number_generator_generate_description">Click the button to generate a random number!</p>
-        <select id="type">
+        <select class="glass" id="type">
             <option value="integer" data-i18n="random_number_generator_type_integer">Integer</option>
             <option value="float" data-i18n="random_number_generator_type_float">Float</option>
         </select>
         <p id="digits_description" data-i18n="random_number_generator_digits" hidden="hidden">Number of digits:</p>
-        <input type="number" id="digits" data-i18n="random_number_generator_digits" placeholder="2" hidden="hidden">
+        <input class="glass" type="number" id="digits" data-i18n="random_number_generator_digits" placeholder="2" hidden="hidden">
         <p data-i18n="random_number_generator_min">Minimum:</p>
-        <input type="number" id="min" placeholder="0">
+        <input class="glass" type="number" id="min" placeholder="0">
         <p data-i18n="random_number_generator_max">Maximum:</p>
-        <input type="number" id="max" placeholder="100">
+        <input class="glass" type="number" id="max" placeholder="100">
         <p></p>
-        <button id="generate_button" data-i18n="random_number_generator_generate_button">Generate Random Number</button>
+        <button class="glass" id="generate_button" data-i18n="random_number_generator_generate_button">Generate Random Number</button>
         <p id="result" data-i18n="random_number_generator_result">Generated number: </p>
 
         <script src="random_number_generator.js"></script>
