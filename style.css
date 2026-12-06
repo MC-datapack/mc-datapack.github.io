@@ -1,5 +1,6 @@
 body {
     margin: 40px;
+    overflow: hidden;
 }
 
 h1 {
@@ -10,6 +11,10 @@ h1 {
     user-select: none;
     cursor: default;
     text-shadow: 10px 10px 10px gray;
+    width: 80%;
+    margin-left: 10%;
+    border: 4px dotted #222244;
+    border-radius: 25px
 }
 
 ul {
@@ -45,7 +50,22 @@ button, select, input[type="checkbox"] {
     border: 20px solid #444444;
     box-sizing: border-box;
     pointer-events: none;
-    border-radius: 0 0 0 0;
+    border-radius: 50px;
+    opacity: 0.8;
+}
+
+.border::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    border: 20px solid #444444;
+    box-sizing: border-box;
+    pointer-events: none;
+    border-radius: 0;
+    opacity: 1;
 }
 
 .glass, .back, .rectangle, .language_select {
