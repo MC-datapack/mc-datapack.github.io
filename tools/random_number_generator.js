@@ -21,9 +21,11 @@ document.getElementById("generate_button").addEventListener("click", function() 
 		const digits = parseInt(document.getElementById("digits").value) || 2;
 
 		const randomFloat = (Math.random() * (max - min) + min).toFixed(digits);
-		document.getElementById("result").textContent = translations[document.documentElement.lang]?.["random_number_generator_result"] + randomFloat;
+		document.getElementById("result").dataset.i19n = '{"value": "' + randomFloat + '"}';
 	} else {
 		const randomInteger = Math.floor(Math.random() * (max - min + 1) + min);
-		document.getElementById("result").textContent = translations[document.documentElement.lang]?.["random_number_generator_result"] + randomInteger;
+		document.getElementById("result").dataset.i19n = '{"value": "' + randomInteger + '"}';
 	}
+
+	translateElement(document.getElementById("result"));
 });

@@ -13,12 +13,14 @@ document.getElementById("generate_button").addEventListener("click", function() 
         const randomCharCode = Math.floor(Math.random() * (maxCharacters - 33 + 1)) + 33;
         result += String.fromCharCode(randomCharCode);
     }
-    document.getElementById("result").textContent = translations[document.documentElement.lang]?.["random_string_generator_result"] + result;
+    document.getElementById("result").dataset.i19n = '{"value": "' + result + '"}';
+
+    translateElement(document.getElementById("result"));
 });
 
 document.getElementById("copy").addEventListener("click", async () => {
     try {
-        await navigator.clipboard.writeText(document.getElementById("result").textContent.split(": ")[1]);
+        await navigator.clipboard.writeText(JSON.parse(document.getElementById("result").dataset.i19n)["value"]);
     }
     catch (e) {
         alert("Failed to copy the result");
