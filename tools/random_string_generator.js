@@ -15,3 +15,12 @@ document.getElementById("generate_button").addEventListener("click", function() 
     }
     document.getElementById("result").textContent = translations[document.documentElement.lang]?.["random_string_generator_result"] + result;
 });
+
+document.getElementById("copy").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(document.getElementById("result").textContent.split(": ")[1]);
+    }
+    catch (e) {
+        alert("Failed to copy the result");
+    }
+});

@@ -14,7 +14,7 @@ h1 {
     width: 80%;
     margin-left: 10%;
     border: 4px dotted #222244;
-    border-radius: 25px
+    border-radius: 25px;
 }
 
 ul {
@@ -27,7 +27,7 @@ p {
     cursor: default;
 }
 
-button, select, input[type="checkbox"] {
+button, select, option, input[type="checkbox"] {
     cursor: pointer;
 }
 
