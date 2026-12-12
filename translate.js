@@ -62,10 +62,7 @@ function saveLanguage(language) {
 function getDefaultLanguage() {
     const browser = navigator.language.split("-")[0];
     console.log(browser);
-    if (browser === "de")
-        return "de";
-    else
-        return "en";
+    return browser;
 }
 
 function loadLanguage() {
