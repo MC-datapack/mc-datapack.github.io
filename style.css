@@ -99,6 +99,7 @@ button, select, option, input[type="checkbox"] {
     width: 100px;
     height: 25px;
     text-align: center;
+    user-select: none;
 }
 
 .grid {
