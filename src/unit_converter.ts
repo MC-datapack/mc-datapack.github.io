@@ -105,18 +105,24 @@ function updateDisplay() {
 			(document.getElementById("time") as HTMLElement).hidden = false;
 			break;
 		case "length":
-			const length = document.getElementById("length") as HTMLElement;
-			length.dataset.i19n = '{"pow": ""}';
+			const length = document.getElementById("length") as HTMLDivElement;
+			length.querySelectorAll("*").forEach(element => {
+				(element as HTMLElement).dataset.i19n = '{"pow": ""}'
+			})
 			length.hidden = false;
 			break;
 		case "area":
-			const area = document.getElementById("length") as HTMLElement;
-			area.dataset.i19n = '{"pow": "²"}';
+			const area = document.getElementById("length") as HTMLDivElement;
+			area.querySelectorAll("*").forEach(element => {
+				(element as HTMLElement).dataset.i19n = '{"pow": "²"}'
+			})
 			area.hidden = false;
 			break;
 		case "volume":
-			const volume = document.getElementById("length") as HTMLElement;
-			volume.dataset.i19n = '{"pow": "³"}';
+			const volume = document.getElementById("length") as HTMLDivElement;
+			volume.querySelectorAll("*").forEach(element => {
+				(element as HTMLElement).dataset.i19n = '{"pow": "³"}'
+			})
 			volume.hidden = false;
 			break;
 	}
