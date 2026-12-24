@@ -3,9 +3,9 @@ document.getElementById("back").addEventListener("click", function() {
 });
 
 document.getElementById("generate_button").addEventListener("click", function() {
-    const length = parseInt(document.getElementById("length").value) || 8;
+    const length = parseInt((document.getElementById("length") as HTMLInputElement).value) || 8;
 
-    const limitToAscii = document.getElementById("limit_to_ascii").checked;
+    const limitToAscii = (document.getElementById("limit_to_ascii") as HTMLInputElement).checked;
     const maxCharacters = limitToAscii ? 0x7f : 0xffff;
 
     var result = '';

@@ -1,0 +1,11 @@
+{
+  "name": "mc-datapack-website",
+  "private": false,
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  }
+}

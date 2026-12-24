@@ -1,14 +1,15 @@
 let languageFiles = {};
-const translationsUrl = new URL("./translations/", document.currentScript.src);
+const currentScript = document.currentScript as HTMLScriptElement;
+const translationsUrl = new URL("../translations/", currentScript.src);
 
-const languageSelect = document.querySelector("#language");
+const languageSelect = document.querySelector("#language") as HTMLSelectElement;
 
 languageSelect.addEventListener("change", event => {
-    saveLanguage(event.target.value);
+    saveLanguage((event.target as HTMLSelectElement).value);
     translatePage();
 });
 
-async function getTranslationForLanguage() {
+async function getTranslationForLanguage(): Promise<string> {
     const lang = document.documentElement.lang || "en";
 
     if (!languageFiles[lang]) {
@@ -47,7 +48,7 @@ function translatePage() {
     document.querySelectorAll("[data-i18n]").forEach(async element => translateElement(element));
 }
 
-function saveLanguage(language) {
+function saveLanguage(language: string) {
     document.documentElement.lang = language;
 
     try {
@@ -59,7 +60,7 @@ function saveLanguage(language) {
     }
 }
 
-function getDefaultLanguage() {
+function getDefaultLanguage(): string {
     const browser = navigator.language.split("-")[0];
     console.log(browser);
     return browser;

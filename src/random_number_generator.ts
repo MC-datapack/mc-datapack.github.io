@@ -1,5 +1,5 @@
 document.getElementById("type").addEventListener("change", function() {
-	if (this.value === "float") {
+	if ((this as HTMLSelectElement).value === "float") {
 		document.getElementById("digits").hidden = false;
 		document.getElementById("digits_description").hidden = false;
 	} else {
@@ -13,12 +13,12 @@ document.getElementById("back").addEventListener("click", function() {
 });
 
 document.getElementById("generate_button").addEventListener("click", function() {
-	const type = document.getElementById("type").value;
-	const min = parseFloat(document.getElementById("min").value) || 0;
-	const max = parseFloat(document.getElementById("max").value) || 100;
+	const type = (document.getElementById("type") as HTMLSelectElement).value;
+	const min = parseFloat((document.getElementById("min") as HTMLInputElement).value) || 0;
+	const max = parseFloat((document.getElementById("max") as HTMLInputElement).value) || 100;
 
 	if (type === "float") {
-		const digits = parseInt(document.getElementById("digits").value) || 2;
+		const digits = parseInt((document.getElementById("digits") as HTMLInputElement).value) || 2;
 
 		const randomFloat = (Math.random() * (max - min) + min).toFixed(digits);
 		document.getElementById("result").dataset.i19n = '{"value": "' + randomFloat + '"}';

@@ -13,10 +13,10 @@ document.getElementById("unit_converter").addEventListener("click", function() {
     window.location.href = "tools/unit_converter.html";
 });
 
-function saveUsage(toolId) {
-    const saved = localStorage.getItem(toolId) | 0;
+function saveUsage(toolId: string) {
+    const saved = Number(localStorage.getItem(toolId)) || 0;
     try {
-        localStorage.setItem(toolId, saved + 1);
+        localStorage.setItem(toolId, String(saved + 1));
     }
     catch (e) {
         console.error("Failed to save usage:", e);
@@ -24,9 +24,9 @@ function saveUsage(toolId) {
     }
 }
 
-function loadUsage(toolId) {
+function loadUsage(toolId: string) {
     try {
-        return localStorage.getItem(toolId) | 0;
+        return Number(localStorage.getItem(toolId)) || 0;
     }
     catch (e) {
         console.error("Failed to load usage:", e);
@@ -37,5 +37,5 @@ function loadUsage(toolId) {
 }
 
 document.querySelectorAll(".rectangle").forEach(rectangle => {
-    rectangle.style.order = -loadUsage(rectangle.id);
+    (rectangle as HTMLElement).style.order = String(-loadUsage(rectangle.id));
 });

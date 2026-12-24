@@ -3,13 +3,13 @@ const FLUID_FADE_MS = 1000;
 const FLUID_FLIP_THRESHOLD = 0.05;
 
 const splats = [];
-const recordSplat = (x, y) => {
+const recordSplat = (x: number, y: number) => {
   splats.push({ x, y, t: performance.now() });
   if (splats.length > 300) splats.splice(0, splats.length - 300);
 };
 window.addEventListener("mousemove", (e) => recordSplat(e.clientX, e.clientY));
 
-const coverageAt = (x, y, now) => {
+const coverageAt = (x: number, y: number, now: number) => {
   let peak = 0;
   for (const s of splats) {
     const dx = x - s.x;
