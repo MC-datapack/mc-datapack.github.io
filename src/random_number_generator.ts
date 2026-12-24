@@ -29,3 +29,12 @@ document.getElementById("generate_button").addEventListener("click", function() 
 
 	translateElement(document.getElementById("result"));
 });
+
+document.getElementById("copy").addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(JSON.parse(document.getElementById("result").dataset.i19n)["value"]);
+    }
+    catch (e) {
+        alert("Failed to copy the result");
+    }
+});
