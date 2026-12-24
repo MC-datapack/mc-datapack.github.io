@@ -110,6 +110,7 @@ function updateDisplay() {
 				(element as HTMLElement).dataset.i19n = '{"pow": ""}'
 			})
 			length.hidden = false;
+			translatePage();
 			break;
 		case "area":
 			const area = document.getElementById("length") as HTMLDivElement;
@@ -117,6 +118,7 @@ function updateDisplay() {
 				(element as HTMLElement).dataset.i19n = '{"pow": "²"}'
 			})
 			area.hidden = false;
+			translatePage();
 			break;
 		case "volume":
 			const volume = document.getElementById("length") as HTMLDivElement;
@@ -124,6 +126,7 @@ function updateDisplay() {
 				(element as HTMLElement).dataset.i19n = '{"pow": "³"}'
 			})
 			volume.hidden = false;
+			translatePage();
 			break;
 	}
 }
