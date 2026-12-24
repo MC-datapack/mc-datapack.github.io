@@ -1,4 +1,6 @@
-let languageFiles = {};
+type TranslationFile = Record<string, string>;
+
+const languageFiles: Record<string, TranslationFile> = {};
 const currentScript = document.currentScript as HTMLScriptElement;
 const translationsUrl = new URL("../translations/", currentScript.src);
 
@@ -9,28 +11,27 @@ languageSelect.addEventListener("change", event => {
     translatePage();
 });
 
-async function getTranslation(key: string): Promise<string> {
-    return await getTranslationForLanguage()[key];
-}
-
-async function getTranslationForLanguage(): Promise<string> {
+async function getTranslationForLanguage(): Promise<TranslationFile> {
     const lang = document.documentElement.lang || "en";
 
     if (!languageFiles[lang]) {
         try {
-            const module = await import(new URL(`${lang}.json`, translationsUrl).href, {
-                with: { type: "json" }
-            });
-            languageFiles[lang] = module.default;
+            const response = await fetch(new URL(`${lang}.json`, translationsUrl));
+            if (!response.ok) throw new Error(`Translation request failed: ${response.status}`);
+            languageFiles[lang] = await response.json();
         } catch {
-            const module = await import(new URL("en.json", translationsUrl).href, {
-                with: { type: "json" }
-            });
-            languageFiles[lang] = module.default;
+            const response = await fetch(new URL("en.json", translationsUrl));
+            if (!response.ok) throw new Error(`English fallback request failed: ${response.status}`);
+            languageFiles[lang] = await response.json();
         }
     }
 
     return languageFiles[lang];
+}
+
+async function getTranslation(key: string): Promise<string> {
+    const translations = await getTranslationForLanguage();
+    return translations[key] ?? "";
 }
 
 async function translateElement(element: HTMLElement) {
