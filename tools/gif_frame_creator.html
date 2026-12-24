@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>GIF Frame Creator</title>
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body>
+        <canvas class="fluid"></canvas>
+        <div class="border"></div>
+
+        <select class="language_select" id="language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
+
+        <button class="back" id="back" data-i18n="generic_back">Back</button>
+
+        <h1 data-i18n="gif_frame_creator">GIF Frame Creator</h1>
+        <main class="gif-tool">
+            <p data-i18n="gif_frame_creator_description">Upload image frames and combine them into an animated GIF.</p>
+
+            <label class="glass gif-drop" id="drop_zone" for="frames">
+                <span data-i18n="gif_frame_creator_drop">Drop image files here</span>
+            </label>
+            <input type="file" id="frames" accept="image/*" multiple hidden>
+
+            <div class="gif-settings">
+                <label class="gif-setting">
+                    <span data-i18n="gif_frame_creator_width">Width:</span>
+                    <input class="glass" type="number" id="gif_width" min="1" max="4096" value="640">
+                </label>
+                <label class="gif-setting">
+                    <span data-i18n="gif_frame_creator_height">Height:</span>
+                    <input class="glass" type="number" id="gif_height" min="1" max="4096" value="360">
+                </label>
+                <label class="gif-setting">
+                    <span data-i18n="gif_frame_creator_delay">Delay between frames (ms):</span>
+                    <input class="glass" type="number" id="gif_delay" min="20" max="60000" value="500">
+                </label>
+            </div>
+
+            <div class="gif-frames" id="frame_list"></div>
+
+            <div class="gif-actions">
+                <button class="glass" id="create_gif" data-i18n="gif_frame_creator_create">Create GIF</button>
+                <a class="glass" id="download_gif" data-i18n="gif_frame_creator_download" hidden>Download GIF</a>
+            </div>
+            <p id="gif_status"></p>
+            <img class="gif-preview" id="gif_preview" hidden alt="">
+        </main>
+
+        <script src="../dist/background.js"></script>
+        <script src="../dist/translate.js"></script>
+        <script src="../dist/gif_frame_creator.js"></script>
+        <script src="../fluid.js"></script>
+    </body>
+</html>

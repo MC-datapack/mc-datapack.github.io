@@ -1,11 +1,15 @@
 {
   "name": "mc-datapack-website",
-  "private": false,
+  "private": true,
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && esbuild src/gif_frame_creator.ts --bundle --outfile=dist/gif_frame_creator.js --format=iife --platform=browser --target=es2022",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3"
   }
 }

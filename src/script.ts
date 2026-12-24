@@ -13,6 +13,11 @@ document.getElementById("unit_converter").addEventListener("click", function() {
     window.location.href = "tools/unit_converter.html";
 });
 
+document.getElementById("gif_frame_creator")?.addEventListener("click", function() {
+    saveUsage("gif_frame_creator");
+    window.location.href = "tools/gif_frame_creator.html";
+});
+
 function saveUsage(toolId: string) {
     const saved = Number(localStorage.getItem(toolId)) || 0;
     try {

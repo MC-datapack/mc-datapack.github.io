@@ -115,5 +115,18 @@
     "unit_converter_time": "Zeit",
     "unit_converter_length": "Länge",
     "unit_converter_area": "Fläche",
-    "unit_converter_volume": "Volumen"
+    "unit_converter_volume": "Volumen",
+    "gif_frame_creator": "GIF-Rahmen-Ersteller",
+    "gif_frame_creator_description": "Lade Einzelbilder hoch und kombiniere sie zu einem animierten GIF.",
+    "gif_frame_creator_upload": "Bilder auswählen",
+    "gif_frame_creator_drop": "Bilddateien hier ablegen",
+    "gif_frame_creator_width": "Breite:",
+    "gif_frame_creator_height": "Höhe:",
+    "gif_frame_creator_delay": "Abstand zwischen Bildern (ms):",
+    "gif_frame_creator_create": "GIF erstellen",
+    "gif_frame_creator_download": "GIF herunterladen",
+    "gif_frame_creator_no_frames": "Bitte wähle mindestens ein Bild aus.",
+    "gif_frame_creator_processing": "GIF wird erstellt...",
+    "gif_no_frames": "Bitte wähle mindestens ein Bild aus.",
+    "gif_processing": "GIF wird erstellt..."
 }

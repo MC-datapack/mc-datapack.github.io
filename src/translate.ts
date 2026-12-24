@@ -9,6 +9,10 @@ languageSelect.addEventListener("change", event => {
     translatePage();
 });
 
+async function getTranslation(key: string): Promise<string> {
+    return await getTranslationForLanguage()[key];
+}
+
 async function getTranslationForLanguage(): Promise<string> {
     const lang = document.documentElement.lang || "en";
 
@@ -29,10 +33,8 @@ async function getTranslationForLanguage(): Promise<string> {
     return languageFiles[lang];
 }
 
-async function translateElement(element) {
-    const key = element.dataset.i18n;
-    const translations = await getTranslationForLanguage();
-    let translation = translations[key];
+async function translateElement(element: HTMLElement) {
+    let translation = await getTranslation(element.dataset.i18n);
 
     if (element.dataset.i19n != null) {
         const enumData = JSON.parse(element.dataset.i19n);
@@ -45,7 +47,7 @@ async function translateElement(element) {
 }
 
 function translatePage() {
-    document.querySelectorAll("[data-i18n]").forEach(async element => translateElement(element));
+    document.querySelectorAll("[data-i18n]").forEach(async element => translateElement(element as HTMLElement));
 }
 
 function saveLanguage(language: string) {

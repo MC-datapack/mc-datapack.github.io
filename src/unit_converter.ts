@@ -108,7 +108,7 @@ function updateDisplay() {
 			const length = document.getElementById("length") as HTMLDivElement;
 			length.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": ""}'
-				translateElement(element);
+				translateElement(element as HTMLElement);
 			})
 			length.hidden = false;
 			break;
@@ -116,7 +116,7 @@ function updateDisplay() {
 			const area = document.getElementById("length") as HTMLDivElement;
 			area.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": "²"}'
-				translateElement(element);
+				translateElement(element as HTMLElement);
 			})
 			area.hidden = false;
 			break;
@@ -124,7 +124,7 @@ function updateDisplay() {
 			const volume = document.getElementById("length") as HTMLDivElement;
 			volume.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": "³"}'
-				translateElement(element);
+				translateElement(element as HTMLElement);
 			})
 			volume.hidden = false;
 			break;
