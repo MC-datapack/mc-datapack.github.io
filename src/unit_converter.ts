@@ -105,13 +105,19 @@ function updateDisplay() {
 			(document.getElementById("time") as HTMLElement).hidden = false;
 			break;
 		case "length":
-			(document.getElementById("length") as HTMLElement).hidden = false;
+			const length = document.getElementById("length") as HTMLElement;
+			length.dataset.i19n = '{"pow": ""}';
+			length.hidden = false;
 			break;
 		case "area":
-			(document.getElementById("area") as HTMLElement).hidden = false;
+			const area = document.getElementById("length") as HTMLElement;
+			area.dataset.i19n = '{"pow": "²"}';
+			area.hidden = false;
 			break;
 		case "volume":
-			(document.getElementById("volume") as HTMLElement).hidden = false;
+			const volume = document.getElementById("length") as HTMLElement;
+			volume.dataset.i19n = '{"pow": "³"}';
+			volume.hidden = false;
 			break;
 	}
 }
@@ -134,26 +140,20 @@ function updateLength() {
 	const length_to = LengthUnits[(document.getElementById("length_to") as HTMLSelectElement).value];
 
 	const input = parseFloat((document.getElementById("length_input") as HTMLInputElement).value) || 1;
-	const result = input * length_from / length_to;
+	const result = input * ratio(length_from, length_to);
 	(document.getElementById("length_output") as HTMLOutputElement).value = String(result);
 }
 
-function updateArea() {
-	const area_from = LengthUnits[(document.getElementById("area_from") as HTMLSelectElement).value];
-	const area_to = LengthUnits[(document.getElementById("area_to") as HTMLSelectElement).value];
-
-	const input = parseFloat((document.getElementById("area_input") as HTMLInputElement).value) || 1;
-	const result = input * (area_from / area_to) * (area_from / area_to);
-	(document.getElementById("area_output") as HTMLOutputElement).value = String(result);
-}
-
-function updateVolume() {
-	const volume_from = LengthUnits[(document.getElementById("volume_from") as HTMLSelectElement).value];
-	const volume_to = LengthUnits[(document.getElementById("volume_to") as HTMLSelectElement).value];
-
-	const input = parseFloat((document.getElementById("volume_input") as HTMLInputElement).value) || 1;
-	const result = input * (volume_from / volume_to) * (volume_from / volume_to) * (volume_from / volume_to);
-	(document.getElementById("volume_output") as HTMLOutputElement).value = String(result);
+function ratio(length_from: number, length_to: number): number {
+	const unit_type = (document.getElementById("unit_type") as HTMLSelectElement).value;
+	switch (unit_type) {
+		case "length":
+			return length_from / length_to;
+		case "area":
+			return (length_from * length_from) / (length_to * length_to);
+		case "volume":
+			return (length_from * length_from * length_from) / (length_to * length_to * length_to);
+	}
 }
 
 document.getElementById("unit_type").addEventListener("change", updateDisplay);
@@ -165,13 +165,5 @@ document.getElementById("length_from").addEventListener("change", updateLength);
 document.getElementById("length_input").addEventListener("input", updateLength);
 document.getElementById("length_input").addEventListener("change", updateLength);
 document.getElementById("length_to").addEventListener("change", updateLength);
-document.getElementById("area_from").addEventListener("change", updateArea);
-document.getElementById("area_input").addEventListener("input", updateArea);
-document.getElementById("area_input").addEventListener("change", updateArea);
-document.getElementById("area_to").addEventListener("change", updateArea);
-document.getElementById("volume_from").addEventListener("change", updateVolume);
-document.getElementById("volume_input").addEventListener("input", updateVolume);
-document.getElementById("volume_input").addEventListener("change", updateVolume);
-document.getElementById("volume_to").addEventListener("change", updateVolume);
 
 updateDisplay();
