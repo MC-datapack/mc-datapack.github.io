@@ -108,25 +108,25 @@ function updateDisplay() {
 			const length = document.getElementById("length") as HTMLDivElement;
 			length.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": ""}'
+				translateElement(element);
 			})
 			length.hidden = false;
-			translatePage();
 			break;
 		case "area":
 			const area = document.getElementById("length") as HTMLDivElement;
 			area.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": "²"}'
+				translateElement(element);
 			})
 			area.hidden = false;
-			translatePage();
 			break;
 		case "volume":
 			const volume = document.getElementById("length") as HTMLDivElement;
 			volume.querySelectorAll("*").forEach(element => {
 				(element as HTMLElement).dataset.i19n = '{"pow": "³"}'
+				translateElement(element);
 			})
 			volume.hidden = false;
-			translatePage();
 			break;
 	}
 }
