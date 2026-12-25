@@ -49,6 +49,75 @@ let pendingEngineMoveTimer: number | null = null;
 const ENGINE_MIN_DELAY_MS = 500;
 const ENGINE_MAX_DELAY_MS = 1500;
 const DEFAULT_ENGINE_DEPTH = 12;
+const CHESS_STORAGE_KEY = "chess_game";
+
+interface SavedChessGame {
+    fen: string;
+    lastMove: Move | null;
+    difficulty: number;
+    advancedEnabled: boolean;
+    engineDepth: number;
+    probabilities: number[];
+}
+
+function saveGame() {
+    const savedGame: SavedChessGame = {
+        fen: game.fen(),
+        lastMove,
+        difficulty: Number(difficultyElement.value),
+        advancedEnabled: advancedEnabledElement.checked,
+        engineDepth: Number(engineDepthElement.value),
+        probabilities: probabilityElements.map(element => Number(element.value)),
+    };
+
+    try {
+        localStorage.setItem(CHESS_STORAGE_KEY, JSON.stringify(savedGame));
+    } catch (error) {
+        console.error("Failed to save chess game:", error);
+    }
+}
+
+function restoreGame() {
+    let savedGame: SavedChessGame | null = null;
+
+    try {
+        const rawSavedGame = localStorage.getItem(CHESS_STORAGE_KEY);
+        if (rawSavedGame) {
+            savedGame = JSON.parse(rawSavedGame) as SavedChessGame;
+        }
+    } catch (error) {
+        console.error("Failed to load chess game:", error);
+    }
+
+    if (!savedGame) {
+        return;
+    }
+
+    try {
+        game.load(savedGame.fen);
+    } catch (error) {
+        console.error("Saved chess position is invalid:", error);
+        localStorage.removeItem(CHESS_STORAGE_KEY);
+        return;
+    }
+
+    lastMove = savedGame.lastMove;
+
+    if (Number.isFinite(savedGame.difficulty)) {
+        difficultyElement.value = String(Math.max(1, Math.min(100, Math.round(savedGame.difficulty))));
+    }
+    advancedEnabledElement.checked = Boolean(savedGame.advancedEnabled);
+    if (Number.isFinite(savedGame.engineDepth)) {
+        engineDepthElement.value = String(Math.max(1, Math.min(20, Math.round(savedGame.engineDepth))));
+    }
+    if (savedGame.probabilities) {
+        savedGame.probabilities.forEach((probability, index) => {
+            if (probabilityElements[index] && Number.isFinite(probability)) {
+                probabilityElements[index].value = String(Math.max(0, Math.min(100, Math.round(probability))));
+            }
+        });
+    }
+}
 
 function setStatus(value: string) {
     statusElement.textContent = value;
@@ -161,6 +230,7 @@ function handleSquareClick(square: Square) {
                 lastMove = move;
                 selectedSquare = null;
                 legalMoves = [];
+                saveGame();
                 renderBoard();
 
                 if (!game.isGameOver()) {
@@ -210,6 +280,9 @@ async function initializeEngine() {
         }
         if (line === "readyok") {
             setStatus(await getTranslation("chess_ready"));
+            if (game.turn() === "b" && !game.isGameOver()) {
+                await requestEngineMove();
+            }
             return;
         }
 
@@ -361,6 +434,7 @@ function playEngineMove(fallbackMove: string) {
 
     engineThinking = false;
     renderBoard();
+    saveGame();
 }
 
 async function newGame() {
@@ -378,6 +452,7 @@ async function newGame() {
     candidates.clear();
     engineThinking = false;
     hideGameResult();
+    saveGame();
     renderBoard();
     setStatus(engineReady ? await getTranslation("chess_ready") : await getTranslation("chess_loading"));
 }
@@ -402,6 +477,7 @@ async function undoMove() {
     lastMove = null;
     candidates.clear();
     hideGameResult();
+    saveGame();
     renderBoard();
     setStatus(await getTranslation("chess_ready"));
 }
@@ -429,11 +505,18 @@ function updateAdvancedState() {
 }
 
 difficultyElement.addEventListener("input", updateDifficultyLabel);
-advancedEnabledElement.addEventListener("change", updateAdvancedState);
+difficultyElement.addEventListener("change", saveGame);
+advancedEnabledElement.addEventListener("change", () => {
+    updateAdvancedState();
+    saveGame();
+});
+engineDepthElement.addEventListener("change", saveGame);
+probabilityElements.forEach(element => element.addEventListener("change", saveGame));
 newGameButton.addEventListener("click", newGame);
 undoButton.addEventListener("click", undoMove);
 resultNewGameButton.addEventListener("click", newGame);
 
+restoreGame();
 updateAdvancedState();
 updateDifficultyLabel();
 renderBoard();
