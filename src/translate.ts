@@ -79,6 +79,7 @@ function createTranslationLoadingIndicator() {
     indicator.setAttribute("aria-live", "polite");
     document.body.appendChild(indicator);
     translationLoadingElement = indicator;
+    indicator.hidden = true;
 }
 
 function updateTranslationLoadingIndicator() {
@@ -236,6 +237,7 @@ function translatePage() {
 
 function saveLanguage(language: string) {
     document.documentElement.lang = language;
+    updateTranslationLoadingIndicator();
 
     try {
         localStorage.setItem("language", language);
