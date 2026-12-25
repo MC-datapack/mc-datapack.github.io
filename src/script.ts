@@ -18,6 +18,11 @@ document.getElementById("gif_frame_creator")?.addEventListener("click", function
     window.location.href = "tools/gif_frame_creator.html";
 });
 
+document.getElementById("chess")?.addEventListener("click", function() {
+    saveUsage("chess");
+    window.location.href = "tools/chess.html";
+});
+
 function saveUsage(toolId: string) {
     const saved = Number(localStorage.getItem(toolId)) || 0;
     try {

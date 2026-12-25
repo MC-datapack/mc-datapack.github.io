@@ -2,7 +2,7 @@
   "name": "mc-datapack-website",
   "private": true,
   "scripts": {
-    "build": "tsc && esbuild src/gif_frame_creator.ts --bundle --outfile=dist/gif_frame_creator.js --format=iife --platform=browser --target=es2022",
+    "build": "tsc && esbuild src/gif_frame_creator.ts --bundle --outfile=dist/gif_frame_creator.js --format=iife --platform=browser --target=es2022 && esbuild src/chess.ts --bundle --outfile=dist/chess.js --format=iife --platform=browser --target=es2022 && node scripts/copy_stockfish.js",
     "check": "tsc --noEmit"
   },
   "devDependencies": {
@@ -10,6 +10,8 @@
     "typescript": "^7.1.2"
   },
   "dependencies": {
-    "gifenc": "^1.0.3"
+    "chess.js": "^1.4.0",
+    "gifenc": "^1.0.3",
+    "stockfish": "^19.0.2"
   }
 }

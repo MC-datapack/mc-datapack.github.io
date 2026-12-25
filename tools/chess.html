@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Chess vs Stockfish</title>
+        <link rel="stylesheet" href="../style.css">
+    </head>
+    <body>
+        <canvas class="fluid"></canvas>
+        <div class="border"></div>
+
+        <select class="language_select" id="language">
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+        </select>
+
+        <button class="back" id="back" data-i18n="generic_back">Back</button>
+
+        <h1 data-i18n="chess">Chess vs Stockfish</h1>
+        <p data-i18n="chess_description">Play chess against Stockfish.</p>
+
+        <main class="chess-tool">
+            <div class="chess-layout">
+                <div class="chess-board-stage">
+                    <div id="board" class="chess-board" aria-label="Chess board"></div>
+                    <div id="result_overlay" class="chess-result" role="dialog" aria-modal="true" aria-labelledby="result_title" hidden>
+                        <div class="chess-result-card">
+                            <div id="result_icon" class="chess-result-icon" aria-hidden="true"></div>
+                            <h2 id="result_title"></h2>
+                            <p id="result_detail"></p>
+                            <button id="result_new_game" class="glass" data-i18n="chess_new_game">New game</button>
+                        </div>
+                    </div>
+                </div>
+                <aside class="chess-controls glass">
+                    <label for="difficulty" data-i18n="chess_difficulty">Stockfish strength:</label>
+                    <input id="difficulty" type="range" min="1" max="100" value="50">
+                    <strong id="difficulty_label">50</strong>
+
+                    <details class="chess-advanced">
+                        <summary data-i18n="chess_advanced_options">Advanced options</summary>
+                        <label for="advanced_enabled">
+                            <input id="advanced_enabled" type="checkbox">
+                            <span data-i18n="chess_use_advanced">Use advanced options</span>
+                        </label>
+                        <label for="engine_depth" data-i18n="chess_engine_depth">Engine depth:</label>
+                        <input id="engine_depth" type="number" min="1" max="20" value="12">
+
+                        <div class="chess-probabilities">
+                            <label>
+                                <span data-i18n="chess_best_move">Best move %</span>
+                                <input id="probability_1" type="number" min="0" max="100" value="40">
+                            </label>
+                            <label>
+                                <span data-i18n="chess_second_move">2nd move %</span>
+                                <input id="probability_2" type="number" min="0" max="100" value="30">
+                            </label>
+                            <label>
+                                <span data-i18n="chess_third_move">3rd move %</span>
+                                <input id="probability_3" type="number" min="0" max="100" value="15">
+                            </label>
+                            <label>
+                                <span data-i18n="chess_fourth_move">4th move %</span>
+                                <input id="probability_4" type="number" min="0" max="100" value="10">
+                            </label>
+                            <label>
+                                <span data-i18n="chess_fifth_move">5th move %</span>
+                                <input id="probability_5" type="number" min="0" max="100" value="5">
+                            </label>
+                        </div>
+                    </details>
+
+                    <p id="status" class="chess-status" aria-live="polite" data-i18n="chess_loading">Loading Stockfish...</p>
+
+                    <div class="chess-actions">
+                        <button id="new_game" class="glass" data-i18n="chess_new_game">New game</button>
+                        <button id="undo" class="glass" data-i18n="chess_undo">Undo</button>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <script>
+            document.getElementById("back").addEventListener("click", () => {
+                window.location.href = "../index.html";
+            });
+        </script>
+        <script src="../dist/chess.js" defer></script>
+        <script src="../dist/translate.js"></script>
+        <script src="../dist/background.js"></script>
+        <script src="../scripts/fluid.js"></script>
+    </body>
+</html>

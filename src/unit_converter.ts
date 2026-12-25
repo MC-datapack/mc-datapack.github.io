@@ -131,7 +131,7 @@ function fillSelections() {
 		outputOption.value = unit;
 		outputOption.defaultSelected = unit == "meters";
 		lengthOutput.add(outputOption);
-	})
+	});
 
 	translatePage();
 }
