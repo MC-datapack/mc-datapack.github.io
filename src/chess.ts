@@ -354,7 +354,7 @@ function weightedMoveChoice() {
         return undefined;
     }
 
-    const exponent = 0.15 + ((100 - strength) / 100) * 2.5;
+    const exponent = 0.15 + Math.pow(strength / 100, 2) * 3.85;
     const weights = entries.map((entry, index) => ({
         move: entry[1],
         weight: 1 / Math.pow(index + 1, exponent),
@@ -482,7 +482,7 @@ async function undoMove() {
     setStatus(await getTranslation("chess_ready"));
 }
 
-async function updateDifficultyLabel() {
+async function updateDifficultyLabel(populateProbabilities = false) {
     const strength = Number(difficultyElement.value);
     let label = `${strength}`;
 
@@ -493,18 +493,50 @@ async function updateDifficultyLabel() {
     else label += " — " + await getTranslation("chess_master");
 
     difficultyLabel.textContent = label;
+    if (populateProbabilities) {
+        populateProbabilityFields(getStrengthProbabilities(strength));
+    }
+}
+
+function getStrengthProbabilities(strength: number): number[] {
+    if (strength >= 100) {
+        return [100, 0, 0, 0, 0];
+    }
+
+    const exponent = 0.15 + Math.pow(strength / 100, 2) * 3.85;
+    const weights = [1, 2, 3, 4, 5].map(rank =>
+        1 / Math.pow(rank, exponent)
+    );
+    const total = weights.reduce((sum, weight) => sum + weight, 0);
+    const exact = weights.map(weight => weight / total * 100);
+    const rounded = exact.map(Math.floor);
+    let remaining = 100 - rounded.reduce((sum, value) => sum + value, 0);
+    const fractionalRanks = exact
+        .map((value, index) => ({ index, fraction: value - rounded[index] }))
+        .sort((a, b) => b.fraction - a.fraction);
+
+    for (let index = 0; index < remaining; index++) {
+        rounded[fractionalRanks[index].index]++;
+    }
+
+    return rounded;
+}
+
+function populateProbabilityFields(probabilities: number[]) {
+    probabilityElements.forEach((element, index) => {
+        element.value = String(probabilities[index] ?? 0);
+    });
 }
 
 function updateAdvancedState() {
     const advancedEnabled = advancedEnabledElement.checked;
-    difficultyElement.disabled = advancedEnabled;
     engineDepthElement.disabled = !advancedEnabled;
     probabilityElements.forEach(element => {
         element.disabled = !advancedEnabled;
     });
 }
 
-difficultyElement.addEventListener("input", updateDifficultyLabel);
+difficultyElement.addEventListener("input", () => updateDifficultyLabel(true));
 difficultyElement.addEventListener("change", saveGame);
 advancedEnabledElement.addEventListener("change", () => {
     updateAdvancedState();
@@ -519,5 +551,10 @@ resultNewGameButton.addEventListener("click", newGame);
 restoreGame();
 updateAdvancedState();
 updateDifficultyLabel();
+if (!advancedEnabledElement.checked) {
+    populateProbabilityFields(
+        getStrengthProbabilities(Number(difficultyElement.value))
+    );
+}
 renderBoard();
 initializeEngine();

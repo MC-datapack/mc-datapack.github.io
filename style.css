@@ -427,6 +427,7 @@ button, select, option, input[type="checkbox"] {
     gap: 8px;
 }
 
+
 @media (max-width: 760px) {
     body {
         margin: 20px;
