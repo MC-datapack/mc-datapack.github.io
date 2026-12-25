@@ -98,10 +98,53 @@ function updateTranslationLoadingIndicator() {
     translationLoadingElement.hidden = !shouldShow;
 }
 
+function setGoogleTranslateLanguage(language: string) {
+    if (language === "en" || language === "de") {
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.github.io";
+        return;
+    }
+
+    document.cookie = `googtrans=/en/${language}; path=/`;
+}
+
+function initializeGoogleTranslate() {
+    if (document.getElementById("google_translate_element")) return;
+
+    const container = document.createElement("div");
+    container.id = "google_translate_element";
+    container.hidden = true;
+    document.body.appendChild(container);
+
+    (window as unknown as { googleTranslateElementInit: () => void }).googleTranslateElementInit = () => {
+        const google = (window as unknown as {
+            google?: {
+                translate?: {
+                    TranslateElement: new (options: Record<string, unknown>, element: string) => unknown;
+                };
+            };
+        }).google;
+        if (!google?.translate) return;
+
+        new google.translate.TranslateElement({
+            pageLanguage: "en",
+            includedLanguages: Object.keys(googleLanguages).join(","),
+            autoDisplay: false,
+        }, "google_translate_element");
+    };
+
+    const script = document.createElement("script");
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    document.head.appendChild(script);
+}
+
 languageSelect.addEventListener("change", event => {
     const language = (event.target as HTMLSelectElement).value;
     saveLanguage(language);
     translatePage();
+    setGoogleTranslateLanguage(language);
+    window.location.reload();
 });
 
 async function getTranslationForLanguage(): Promise<TranslationFile> {
@@ -240,11 +283,13 @@ function loadLanguage() {
     }
 
     languageSelect.value = document.documentElement.lang;
+    setGoogleTranslateLanguage(document.documentElement.lang);
 }
 
 populateLanguageOptions();
 createTranslationWarning();
 createTranslationLoadingIndicator();
 clearLegacyGoogleTranslateCookie();
+initializeGoogleTranslate();
 loadLanguage();
 translatePage();
