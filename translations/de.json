@@ -1,4 +1,6 @@
 {
+    "language_translation_warning": "Englisch und Deutsch sind vollständig integriert. Andere Sprachen werden automatisch übersetzt und können Fehler enthalten.",
+    "language_translation_loading": "Die Übersetzungen werden noch geladen...",
     "title": "Zufällige Tools",
     "description": "Herzlich willkommen auf der Seite der Zufälligen Tools! Hier sind verschiedene Einzelprogramme vorhanden.",
     "random_number_generator": "Zufallszahl",

@@ -1,4 +1,6 @@
 {
+    "language_translation_warning": "English and German are fully integrated. Other languages are translated automatically and may contain mistakes.",
+    "language_translation_loading": "Translations are still loading...",
     "title": "Random Tools",
     "description": "Welcome to the Random Tools page! Here you can find various tools.",
     "random_number_generator": "Random Number",

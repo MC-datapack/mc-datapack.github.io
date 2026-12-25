@@ -108,6 +108,36 @@ button, select, option, input[type="checkbox"] {
     user-select: none;
 }
 
+.language_warning {
+    position: absolute;
+    top: 82px;
+    right: 50px;
+    width: min(330px, calc(100vw - 100px));
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 2px solid rgba(17, 24, 39, 0.28);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #111827;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 101;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 120ms ease, visibility 120ms ease, transform 120ms ease;
+}
+
+.language_select:hover + .language_warning,  .language_select:focus-visible + .language_warning {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, 300px);
@@ -427,7 +457,6 @@ button, select, option, input[type="checkbox"] {
     gap: 8px;
 }
 
-
 @media (max-width: 760px) {
     body {
         margin: 20px;
@@ -458,6 +487,12 @@ button, select, option, input[type="checkbox"] {
         right: 22px;
     }
 
+    .language_warning {
+        top: 54px;
+        right: 22px;
+        width: min(250px, calc(100vw - 44px));
+    }
+
     .chess-layout {
         grid-template-columns: 1fr;
     }
@@ -465,4 +500,40 @@ button, select, option, input[type="checkbox"] {
     .chess-controls {
         width: auto;
     }
+}
+
+body > .skiptranslate, .goog-te-banner-frame, .goog-te-balloon-frame {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+#google_translate_element {
+    display: none;
+}
+
+.translation_loading {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    z-index: 500;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 40px);
+    box-sizing: border-box;
+    padding: 12px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    background: rgba(17, 24, 39, 0.88);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    color: white;
+    font-size: 14px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.translation_loading[hidden] {
+    display: none;
 }
