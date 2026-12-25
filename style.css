@@ -91,7 +91,7 @@ button, select, option, input[type="checkbox"] {
 }
 
 .back {
-    position: absolute;
+    position: fixed;
     top: 50px;
     left: 50px;
     width: 100px;
@@ -99,7 +99,7 @@ button, select, option, input[type="checkbox"] {
 }
 
 .language_select {
-    position: absolute;
+    position: fixed;
     top: 50px;
     right: 50px;
     width: 100px;
@@ -109,7 +109,7 @@ button, select, option, input[type="checkbox"] {
 }
 
 .language_warning {
-    position: absolute;
+    position: fixed;
     top: 82px;
     right: 50px;
     width: min(330px, calc(100vw - 100px));
