@@ -94,6 +94,48 @@ enum LengthUnits {
 	miles = 1609.344
 }
 
+function fillSelections() {
+	const timeInput = document.getElementById("time_from") as HTMLSelectElement;
+	const timeOutput = document.getElementById("time_to") as HTMLSelectElement;
+
+	Object.keys(TimeUnits).filter(key => isNaN(Number(key))).forEach(unit => {
+		const inputOption = new Option();
+		inputOption.value = unit;
+		inputOption.dataset.i18n = "unit_converter_time_" + unit;
+		inputOption.value = unit;
+		inputOption.defaultSelected = unit == "seconds";
+		timeInput.add(inputOption);
+		
+		const outputOption = new Option();
+		outputOption.value = unit;
+		outputOption.dataset.i18n = "unit_converter_time_" + unit;
+		outputOption.value = unit;
+		outputOption.defaultSelected = unit == "seconds";
+		timeOutput.add(outputOption);
+	});
+
+	const lengthInput = document.getElementById("length_from") as HTMLSelectElement;
+	const lengthOutput = document.getElementById("length_to") as HTMLSelectElement;
+
+	Object.keys(LengthUnits).filter(key => isNaN(Number(key))).forEach(unit => {
+		const inputOption = new Option();
+		inputOption.value = unit;
+		inputOption.dataset.i18n = "unit_converter_length_" + unit;
+		inputOption.value = unit;
+		inputOption.defaultSelected = unit == "meters";
+		lengthInput.add(inputOption);
+		
+		const outputOption = new Option();
+		outputOption.value = unit;
+		outputOption.dataset.i18n = "unit_converter_length_" + unit;
+		outputOption.value = unit;
+		outputOption.defaultSelected = unit == "meters";
+		lengthOutput.add(outputOption);
+	})
+
+	translatePage();
+}
+
 function updateDisplay() {
 	document.querySelectorAll(".unit_group").forEach(group => {
 		(group as HTMLElement).hidden = true;
@@ -175,4 +217,5 @@ document.getElementById("length_input").addEventListener("input", updateLength);
 document.getElementById("length_input").addEventListener("change", updateLength);
 document.getElementById("length_to").addEventListener("change", updateLength);
 
+fillSelections();
 updateDisplay();
